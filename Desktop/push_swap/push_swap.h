@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_node
 {
@@ -33,5 +34,16 @@ void	init_stack(t_stack *stack);
 t_node	*new_node(int value);
 void	stack_add_bottom(t_stack *stack, t_node *node);
 void	free_stack(t_stack *stack);
+int sa(t_stack *stack_a);
+int sb(t_stack *stack_b);
+int ss(t_stack *stack_a, t_stack *stack_b);
+int ra(t_stack *stack_a);
+int rb(t_stack *stack_b);
+int rr(t_stack *stack_a, t_stack *stack_b);
+int rra(t_stack *stack_a);
+int rrb(t_stack *stack_b);
+int rrr(t_stack *stack_a, t_stack *stack_b);
+int pa(t_stack *stack_a, t_stack *stack_b);
+int pb(t_stack *stack_a, t_stack *stack_b);
 
 #endif
