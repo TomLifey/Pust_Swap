@@ -10,14 +10,18 @@
 #                                                                              #
 # **************************************************************************** #
 
-NAME = push_swap
+NAME = push_swap.a
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 SRCS =	main.c \
-	stack_operations.c \
+	stack_oper_push.c \
+	stack_oper_swap.c \
+	stack_oper_rotate.c \
+	stack_oper_reverse_rotate.c \
 	stack_utils.c
+
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
