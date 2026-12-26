@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-size_t ft_strlen(const char *str)
+size_t	ft_strlen(const char *str)
 {
-	size_t i;
+	size_t	i;
 
 	i = 0;
 	while (str[i] != '\0')
@@ -22,17 +22,17 @@ size_t ft_strlen(const char *str)
 	return (i);
 }
 
-void ft_putendl_fd(char *s, int fd)
+void	ft_putendl_fd(char *s, int fd)
 {
 	if (s == NULL)
-		return;
+		return ;
 	write(fd, s, ft_strlen(s));
 	write(fd, "\n", 1);
 }
 
-int pa(t_stack *stack_a, t_stack *stack_b)
+int	pa(t_stack *stack_a, t_stack *stack_b)
 {
-	t_node *tmp;
+	t_node	*tmp;
 
 	if (stack_b == NULL || stack_a == NULL || stack_b->size == 0)
 		return (0);
@@ -55,9 +55,9 @@ int pa(t_stack *stack_a, t_stack *stack_b)
 	return (1);
 }
 
-int pb(t_stack *stack_a, t_stack *stack_b)
+int	pb(t_stack *stack_a, t_stack *stack_b)
 {
-	t_node *tmp;
+	t_node	*tmp;
 
 	if (stack_a == NULL || stack_b == NULL || stack_a->size == 0)
 		return (0);
