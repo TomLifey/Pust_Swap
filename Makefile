@@ -6,7 +6,7 @@
 #    By: aal-musl <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 04:37:07 by aal-musl          #+#    #+#              #
-#    Updated: 2026/12/02 04:45:45 by aal-musl         ###   ########.fr        #
+#    Updated: 2026/12/26 16:42:17 by mabutair         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ CFLAGS = -Wall -Wextra -Werror
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
-SRCS =	main_test.c \
+SRCS =	main.c \
 	stack_oper_push.c \
 	stack_oper_swap.c \
 	stack_oper_rotate.c \
