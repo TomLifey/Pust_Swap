@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mabutair <mabutair@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 19:00:48 by mabutair          #+#    #+#             */
-/*   Updated: 2026/11/24 19:00:51 by mabutair         ###   ########.fr       */
+/*   Created: 2026/12/28 15:24:57 by mabutair          #+#    #+#             */
+/*   Updated: 2026/12/28 15:25:00 by mabutair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ t_node	*new_node(int value)
 	if (!node)
 		return (NULL);
 	node->value = value;
+	node->index = -1;
 	node->prev = NULL;
 	node->next = NULL;
 	return (node);
@@ -65,4 +66,18 @@ void	free_stack(t_stack *stack)
 		current = next_node;
 	}
 	init_stack(stack);
+}
+
+int	is_sorted(t_stack *a)
+{
+	t_node	*curr;
+
+	curr = a->top;
+	while (curr && curr->next)
+	{
+		if (curr->value > curr->next->value)
+			return (0);
+		curr = curr->next;
+	}
+	return (1);
 }

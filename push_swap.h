@@ -21,6 +21,7 @@ typedef struct s_node
 	struct s_node	*prev;
 	struct s_node	*next;
 	int				value;
+	int				index;
 }					t_node;
 
 typedef struct s_stack
@@ -34,6 +35,7 @@ void				init_stack(t_stack *stack);
 t_node				*new_node(int value);
 void				stack_add_bottom(t_stack *stack, t_node *node);
 void				free_stack(t_stack *stack);
+int					is_sorted(t_stack *a);
 void				ft_putendl_fd(char *s, int fd);
 size_t				ft_strlen(const char *str);
 int					sa(t_stack *stack_a);
@@ -48,5 +50,6 @@ int					rrr(t_stack *stack_a, t_stack *stack_b);
 int					pa(t_stack *stack_a, t_stack *stack_b);
 int					pb(t_stack *stack_a, t_stack *stack_b);
 void				sort_simple(t_stack *a, t_stack *b);
+void				sort_complex(t_stack *a, t_stack *b);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: aal-musl <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:42:40 by aal-musl          #+#    #+#             */
-/*   Updated: 2026/12/08 21:44:26 by aal-musl         ###   ########.fr       */
+/*   Updated: 2026/12/28 15:26:57 by mabutair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,16 @@
 static int	swap(t_stack *stack)
 {
 	int	num;
+	int	idx;
 
 	if (stack == NULL || stack->size == 0 || stack->size == 1)
 		return (-1);
 	num = stack->top->value;
+	idx = stack->top->index;
 	stack->top->value = stack->top->next->value;
+	stack->top->index = stack->top->next->index;
 	stack->top->next->value = num;
+	stack->top->next->index = idx;
 	return (0);
 }
 
