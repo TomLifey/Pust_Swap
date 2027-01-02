@@ -24,7 +24,10 @@ SRCS =	main.c \
 	stack_oper_rotate.c \
 	stack_oper_reverse_rotate.c \
 	stack_utils.c \
-	sort_simple.c
+	sort_simple.c \
+	sort_medium.c \
+	move_to_b.c \
+	adaptive.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -36,7 +36,7 @@ static int	find_min_pos(t_stack *a)
 	return (min_pos);
 }
 
-static void	bring_to_top(t_stack *a, int pos)
+static void	bring_to_top(t_stack *a, int pos, int *counter)
 {
 	int	moves;
 
@@ -45,7 +45,7 @@ static void	bring_to_top(t_stack *a, int pos)
 		moves = pos;
 		while (moves > 0)
 		{
-			ra(a);
+			ra(a, counter);
 			moves--;
 		}
 	}
@@ -54,13 +54,13 @@ static void	bring_to_top(t_stack *a, int pos)
 		moves = a->size - pos;
 		while (moves > 0)
 		{
-			rra(a);
+			rra(a, counter);
 			moves--;
 		}
 	}
 }
 
-static void	sort_3(t_stack *a)
+void	sort_3(t_stack *a, int *counter)
 {
 	int	first;
 	int	second;
@@ -70,31 +70,32 @@ static void	sort_3(t_stack *a)
 	second = a->top->next->value;
 	third = a->bottom->value;
 	if (first > second && first > third)
-		ra(a);
+		ra(a, counter);
 	else if (second > first && second > third)
-		rra(a);
+		rra(a, counter);
 	if (a->top->value > a->top->next->value)
-		sa(a);
+		sa(a, counter);
 }
 
 void	sort_simple(t_stack *a, t_stack *b)
 {
 	int	pos;
+	int	counter;
 
 	if (a->size <= 1 || is_sorted(a))
 		return ;
 	else if (a->size == 2)
 	{
-		sa(a);
+		sa(a, &counter);
 		return ;
 	}
 	while (a->size > 3)
 	{
 		pos = find_min_pos(a);
-		bring_to_top(a, pos);
-		pb(a, b);
+		bring_to_top(a, pos, &counter);
+		pb(a, b, &counter);
 	}
-	sort_3(a);
+	sort_3(a, &counter);
 	while (b->size > 0)
-		pa(a, b);
+		pa(a, b, &counter);
 }
