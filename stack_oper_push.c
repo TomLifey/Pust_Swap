@@ -30,7 +30,7 @@ void	ft_putendl_fd(char *s, int fd)
 	write(fd, "\n", 1);
 }
 
-int	pa(t_stack *stack_a, t_stack *stack_b)
+int	pa(t_stack *stack_a, t_stack *stack_b, int *counter)
 {
 	t_node	*tmp;
 
@@ -52,10 +52,11 @@ int	pa(t_stack *stack_a, t_stack *stack_b)
 	stack_a->size++;
 	stack_b->size--;
 	ft_putendl_fd("pa", 1);
+	(*counter)++;
 	return (1);
 }
 
-int	pb(t_stack *stack_a, t_stack *stack_b)
+int	pb(t_stack *stack_a, t_stack *stack_b, int *counter)
 {
 	t_node	*tmp;
 
@@ -77,5 +78,6 @@ int	pb(t_stack *stack_a, t_stack *stack_b)
 	stack_b->size++;
 	stack_a->size--;
 	ft_putendl_fd("pb", 1);
+	(*counter)++;
 	return (1);
 }

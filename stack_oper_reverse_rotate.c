@@ -28,27 +28,29 @@ static int	reverse_rotate(t_stack *stack)
 	return (0);
 }
 
-int	rra(t_stack *stack_a)
+int	rra(t_stack *stack_a, int *counter)
 {
 	if (reverse_rotate(stack_a) == 0)
 	{
 		ft_putendl_fd("rra", 1);
+		(*counter)++;
 		return (1);
 	}
 	return (0);
 }
 
-int	rrb(t_stack *stack_b)
+int	rrb(t_stack *stack_b, int *counter)
 {
 	if (reverse_rotate(stack_b) == 0)
 	{
 		ft_putendl_fd("rrb", 1);
+		(*counter)++;
 		return (1);
 	}
 	return (0);
 }
 
-int	rrr(t_stack *stack_a, t_stack *stack_b)
+int	rrr(t_stack *stack_a, t_stack *stack_b, int *counter)
 {
 	int	a;
 	int	b;
@@ -58,6 +60,7 @@ int	rrr(t_stack *stack_a, t_stack *stack_b)
 	if (a == 0 || b == 0)
 	{
 		ft_putendl_fd("rrr", 1);
+		(*counter)++;
 		return (1);
 	}
 	return (0);

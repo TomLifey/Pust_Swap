@@ -28,23 +28,25 @@ static int	swap(t_stack *stack)
 	return (0);
 }
 
-int	sa(t_stack *stack_a)
+int	sa(t_stack *stack_a, int *counter)
 {
 	if (swap(stack_a) == -1)
 		return (0);
 	ft_putendl_fd("sa", 1);
+	(*counter)++;
 	return (1);
 }
 
-int	sb(t_stack *stack_b)
+int	sb(t_stack *stack_b, int *counter)
 {
 	if (swap(stack_b) == -1)
 		return (0);
 	ft_putendl_fd("sb", 1);
+	(*counter)++;
 	return (1);
 }
 
-int	ss(t_stack *stack_a, t_stack *stack_b)
+int	ss(t_stack *stack_a, t_stack *stack_b, int *counter)
 {
 	int	a;
 	int	b;
@@ -54,6 +56,7 @@ int	ss(t_stack *stack_a, t_stack *stack_b)
 	if (a == 0 || b == 0)
 	{
 		ft_putendl_fd("ss", 1);
+		(*counter)++;
 		return (1);
 	}
 	return (0);
